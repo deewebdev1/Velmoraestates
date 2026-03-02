@@ -1,0 +1,1197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Velmora Estates | Luxury Real Estate</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<style>
+html {
+  scroll-behavior: smooth;
+}
+/* ===== RESET ===== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html, body {
+    overflow-x: hidden;
+    font-family: 'Inter', sans-serif;
+    background: #0B1C2D;
+    color: #F5F1E8;
+}
+
+/* ===== NAVBAR (GLASSMORPHIC) ===== */
+.navbar {
+    position: fixed;
+    top: 20px;
+    left: 5%;
+    width: 90%;
+    padding: 20px 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 1000;
+
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(12px) saturate(180%);
+    -webkit-backdrop-filter: blur(12px) saturate(180%);
+    border-radius: 15px;
+    border: 1px solid rgba(255,255,255,0.1);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+    transition: all 0.3s ease;
+}
+
+.logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 26px;
+    font-weight: 700;
+    color: #C6A75E;
+    letter-spacing: 2px;
+}
+
+.nav-links {
+    display: flex;
+    gap: 30px;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: #F5F1E8;
+    font-weight: 500;
+    transition: 0.3s ease;
+}
+
+.nav-links a:hover {
+    color: #C6A75E;
+}
+
+.nav-btn {
+    background: #C6A75E;
+    color: #0B1C2D;
+    padding: 10px 20px;
+    border-radius: 30px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.nav-btn:hover {
+    background: #F5F1E8;
+}
+
+/* ===== HAMBURGER ===== */
+.hamburger {
+    display: none;
+    flex-direction: column;
+    justify-content: space-between;
+    width: 25px;
+    height: 20px;
+    cursor: pointer;
+    z-index: 1100;
+}
+
+.hamburger span {
+    display: block;
+    height: 3px;
+    width: 100%;
+    background: #C6A75E;
+    border-radius: 2px;
+}
+
+/* ===== HERO ===== */
+.hero {
+    min-height: 100vh; /* ensures image covers full viewport + content */
+    height: auto;
+    background: linear-gradient(rgba(11,28,45,0.45), rgba(11,28,45,0.45)),
+                url('https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?q=80&w=2070&auto=format&fit=crop') center top/cover no-repeat;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    text-align: center;
+    padding-top: 180px; /* space for navbar + luxury gap */
+    padding-left: 5%;
+    padding-right: 5%;
+    position: relative;
+}
+
+/* Ensures gradient + image covers hero even if content grows */
+.hero::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: inherit;
+    z-index: -1;
+}
+
+.hero-content {
+    max-width: 800px;
+}
+
+.hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 70px;
+    font-weight: 700;
+    margin-bottom: 25px;
+}
+
+.hero p {
+    font-size: 18px;
+    margin-bottom: 40px;
+    color: #dddddd;
+}
+
+/* ===== HERO BUTTONS ===== */
+.hero-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    align-items: center;
+    margin-bottom: 40px;
+}
+
+.btn-primary {
+    background: #C6A75E;
+    color: #0B1C2D;
+    padding: 14px 30px;
+    border-radius: 40px;
+    text-decoration: none;
+    font-weight: 600;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+    transition: transform 0.3s;
+}
+
+.btn-primary:hover {
+    transform: translateY(-3px);
+}
+
+.btn-outline {
+    border: 2px solid #C6A75E;
+    color: #C6A75E;
+    padding: 14px 30px;
+    border-radius: 40px;
+    text-decoration: none;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+    transition: transform 0.3s;
+}
+
+.btn-outline:hover {
+    transform: translateY(-3px);
+}
+
+/* ===== SEARCH BOX ===== */
+.search-box {
+    margin-top: 30px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    backdrop-filter: blur(12px);
+    background: rgba(255,255,255,0.08);
+    padding: 25px 20px;
+    border-radius: 15px;
+    max-width: 900px;
+}
+
+.search-box select,
+.search-box button {
+    padding: 12px 15px;
+    border-radius: 10px;
+    border: none;
+    font-size: 14px;
+    min-width: 150px;
+}
+
+.search-box button {
+    background: #C6A75E;
+    color: #0B1C2D;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 768px) {
+    .nav-links {
+        display: none;
+        position: absolute;
+        top: 70px;
+        left: 0;
+        width: 100%;
+        background: rgba(11,28,45,0.95);
+        flex-direction: column;
+        align-items: center;
+        gap: 20px;
+        padding: 20px 0;
+    }
+
+    .nav-links.active {
+        display: flex;
+    }
+
+    .hamburger {
+        display: flex;
+    }
+
+    .nav-btn {
+        display: none;
+    }
+
+    .hero h1 {
+        font-size: 40px;
+    }
+
+    .hero p {
+        font-size: 16px;
+    }
+
+    .search-box select,
+    .search-box button {
+        width: 100%;
+    }
+}
+
+@media (max-width: 480px) {
+    .hero h1 {
+        font-size: 32px;
+    }
+    .hero p {
+        font-size: 14px;
+    }
+}
+
+/* ===== LANDSCAPE HERO SPACING ===== */
+@media (orientation: landscape) {
+    .hero {
+        padding-top: 220px; /* extra breathing space under navbar */
+    }
+}
+
+
+
+/*PROPERTIES*/
+.featured-properties {
+  padding: 100px 5%;
+  background: #0B1C2D;
+  text-align: center;
+}
+
+.featured-properties h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 48px;
+  color: #C6A75E;
+  margin-bottom: 60px;
+}
+
+.properties-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 40px;
+}
+
+.property-card {
+  position: relative;
+  background: rgba(255,255,255,0.05);
+  backdrop-filter: blur(12px) saturate(180%);
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 15px 40px rgba(0,0,0,0.4);
+  transition: transform 0.5s, box-shadow 0.5s;
+}
+
+.property-card::before {
+  content: '';
+  position: absolute;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  background: linear-gradient(180deg, rgba(198,167,94,0.15), rgba(0,0,0,0.25));
+  opacity: 0;
+  transition: opacity 0.5s;
+  border-radius: 20px;
+}
+
+.property-card img {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  transition: transform 0.5s;
+}
+
+.property-card:hover img {
+  transform: scale(1.08); /* subtle zoom */
+}
+
+.property-card:hover::before {
+  opacity: 1; /* glow overlay */
+}
+
+.property-info {
+  padding: 20px;
+}
+
+.property-info h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 22px;
+  color: #F5F1E8;
+  margin-bottom: 10px;
+}
+
+.property-info p {
+  color: #dddddd;
+  margin-bottom: 15px;
+}
+
+.property-info .btn-primary {
+  background: #C6A75E;
+  color: #0B1C2D;
+  padding: 10px 20px;
+  border-radius: 30px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.property-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 25px 60px rgba(0,0,0,0.6);
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 1024px) {
+  .featured-properties h2 {
+    font-size: 42px;
+  }
+}
+
+@media (max-width: 768px) {
+  .properties-grid {
+    gap: 30px;
+  }
+  .featured-properties h2 {
+    font-size: 36px;
+  }
+}
+
+@media (max-width: 480px) {
+  .properties-grid {
+    gap: 20px;
+  }
+  .featured-properties h2 {
+    font-size: 28px;
+  }
+}
+
+
+.luxury-features {
+  padding: 100px 5%;
+  background: #071222;
+  text-align: center;
+}
+
+.luxury-features h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 48px;
+  color: #C6A75E;
+  margin-bottom: 60px;
+}
+
+.features-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 40px;
+}
+
+.feature-card {
+  background: rgba(255,255,255,0.05);
+  backdrop-filter: blur(12px) saturate(180%);
+  border-radius: 20px;
+  padding: 30px 20px;
+  box-shadow: 0 15px 40px rgba(0,0,0,0.4);
+  transition: transform 0.5s, box-shadow 0.5s;
+}
+
+.feature-card img {
+  width: 60px;
+  height: 60px;
+  margin-bottom: 20px;
+}
+
+.feature-card h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 22px;
+  color: #F5F1E8;
+  margin-bottom: 10px;
+}
+
+.feature-card p {
+  color: #dddddd;
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.feature-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 25px 60px rgba(0,0,0,0.6);
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 1024px) {
+  .luxury-features h2 {
+    font-size: 42px;
+  }
+}
+
+@media (max-width: 768px) {
+  .features-grid {
+    gap: 30px;
+  }
+  .luxury-features h2 {
+    font-size: 36px;
+  }
+}
+
+@media (max-width: 480px) {
+  .features-grid {
+    gap: 20px;
+  }
+  .luxury-features h2 {
+    font-size: 28px;
+  }
+}
+
+
+.luxury-features {
+  padding: 100px 5%;
+  background: #071222;
+  text-align: center;
+}
+
+.luxury-features h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 48px;
+  color: #C6A75E;
+  margin-bottom: 60px;
+}
+
+.features-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 40px;
+}
+
+.feature-card {
+  background: rgba(255,255,255,0.05);
+  backdrop-filter: blur(12px) saturate(180%);
+  border-radius: 20px;
+  padding: 30px 20px;
+  box-shadow: 0 15px 40px rgba(0,0,0,0.4);
+  transition: transform 0.5s, box-shadow 0.5s;
+}
+
+.feature-card img, .feature-card svg {
+  width: 60px;
+  height: 60px;
+  margin-bottom: 20px;
+}
+
+.feature-card h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 22px;
+  color: #F5F1E8;
+  margin-bottom: 10px;
+}
+
+.feature-card p {
+  color: #dddddd;
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.feature-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 25px 60px rgba(0,0,0,0.6);
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 1024px) {
+  .luxury-features h2 {
+    font-size: 42px;
+  }
+}
+
+@media (max-width: 768px) {
+  .features-grid {
+    gap: 30px;
+  }
+  .luxury-features h2 {
+    font-size: 36px;
+  }
+}
+
+@media (max-width: 480px) {
+  .features-grid {
+    gap: 20px;
+  }
+  .luxury-features h2 {
+    font-size: 28px;
+  }
+}
+
+/* ===== TESTIMONIALS SECTION ===== */
+.testimonials {
+  padding: 100px 5%;
+  background: #0B1C2D;
+  text-align: center;
+}
+
+.testimonials h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 48px;
+  color: #C6A75E;
+  margin-bottom: 60px;
+}
+
+/* Grid Layout */
+.testimonials-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 40px;
+}
+
+/* Glassmorphic Cards */
+.testimonial-card {
+  background: rgba(255,255,255,0.05);
+  backdrop-filter: blur(12px) saturate(180%);
+  border-radius: 20px;
+  padding: 30px 20px;
+  box-shadow: 0 15px 40px rgba(0,0,0,0.4);
+  transition: transform 0.5s, box-shadow 0.5s;
+}
+
+/* Text Styling */
+.testimonial-card p {
+  color: #dddddd;
+  font-size: 16px;
+  line-height: 1.6;
+  margin-bottom: 20px;
+  font-style: italic;
+}
+
+.testimonial-card h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 20px;
+  color: #C6A75E;
+  margin-bottom: 5px;
+}
+
+.testimonial-card span {
+  font-size: 14px;
+  color: #aaaaaa;
+}
+
+/* Hover Lift Effect */
+.testimonial-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 25px 60px rgba(0,0,0,0.6);
+}
+
+/* ===== SCROLL ANIMATION (INDEPENDENT) ===== */
+.testimonial-animate {
+  opacity: 1; /* start visible */
+  transform: translateY(0); /* no translate offset */
+  transition: all 1s ease-out;
+}
+
+.testimonial-animate.active {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 1024px) {
+  .testimonials h2 {
+    font-size: 42px;
+  }
+}
+
+@media (max-width: 768px) {
+  .testimonials-grid {
+    gap: 30px;
+  }
+  .testimonials h2 {
+    font-size: 36px;
+  }
+}
+
+@media (max-width: 480px) {
+  .testimonials-grid {
+    gap: 20px;
+  }
+  .testimonials h2 {
+    font-size: 28px;
+  }
+}
+
+
+.cta-hero {
+  position: relative;
+  width: 100%;
+  min-height: 80vh;
+  background: linear-gradient(rgba(11,28,45,0.45), rgba(11,28,45,0.45)),
+              url('https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?q=80&w=2070&auto=format&fit=crop') center center/cover no-repeat;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.cta-overlay {
+  background: rgba(255,255,255,0.05);
+  backdrop-filter: blur(12px) saturate(180%);
+  -webkit-backdrop-filter: blur(12px) saturate(180%);
+  border-radius: 25px;
+  padding: 60px 40px;
+  text-align: center;
+  max-width: 800px;
+  box-shadow: 0 15px 50px rgba(0,0,0,0.6);
+}
+
+.cta-content h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 48px;
+  color: #C6A75E;
+  margin-bottom: 20px;
+}
+
+.cta-content p {
+  font-size: 18px;
+  color: #dddddd;
+  margin-bottom: 40px;
+  line-height: 1.6;
+}
+
+.cta-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 25px;
+}
+
+.cta-buttons a {
+  padding: 14px 35px;
+  border-radius: 40px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.btn-primary {
+  background: #C6A75E;
+  color: #0B1C2D;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+}
+
+.btn-primary:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 15px 30px rgba(0,0,0,0.4);
+}
+
+.btn-outline {
+  border: 2px solid #C6A75E;
+  color: #C6A75E;
+  background: transparent;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+}
+
+.btn-outline:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 15px 30px rgba(0,0,0,0.4);
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 1024px) {
+  .cta-content h2 {
+    font-size: 42px;
+  }
+  .cta-content p {
+    font-size: 16px;
+  }
+}
+
+@media (max-width: 768px) {
+  .cta-content h2 {
+    font-size: 36px;
+  }
+  .cta-content p {
+    font-size: 15px;
+  }
+  .cta-buttons {
+    flex-direction: column;
+    gap: 20px;
+  }
+}
+
+@media (max-width: 480px) {
+  .cta-content h2 {
+    font-size: 28px;
+  }
+  .cta-content p {
+    font-size: 14px;
+  }
+}
+
+/* ===== FOOTER ===== */
+.footer {
+  background: rgba(255,255,255,0.05);
+  backdrop-filter: blur(12px) saturate(180%);
+  -webkit-backdrop-filter: blur(12px) saturate(180%);
+  border-top: 1px solid rgba(255,255,255,0.1);
+  color: #F5F1E8;
+  padding: 60px 5% 30px 5%;
+  font-family: 'Inter', sans-serif;
+}
+
+.footer-container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 40px;
+}
+
+.footer-brand .logo {
+  font-family: 'Playfair Display', serif;
+  font-size: 26px;
+  font-weight: 700;
+  color: #C6A75E;
+  letter-spacing: 2px;
+  margin-bottom: 10px;
+}
+
+.footer-brand p {
+  font-size: 14px;
+  color: #dddddd;
+}
+
+.footer-links h4,
+.footer-contact h4 {
+  font-size: 18px;
+  color: #C6A75E;
+  margin-bottom: 15px;
+}
+
+.footer-links a,
+.footer-contact p {
+  display: block;
+  color: #F5F1E8;
+  text-decoration: none;
+  font-size: 14px;
+  margin-bottom: 8px;
+  transition: color 0.3s;
+}
+
+.footer-links a:hover {
+  color: #C6A75E;
+}
+
+.footer-contact p {
+  margin-bottom: 6px;
+}
+
+/* Social icons */
+.social-icons {
+  margin-top: 10px;
+}
+
+.social-icons a {
+  display: inline-block;
+  margin-right: 12px;
+  color: #F5F1E8;
+  font-size: 16px;
+  transition: color 0.3s;
+}
+
+.social-icons a:hover {
+  color: #C6A75E;
+}
+
+/* Footer bottom */
+.footer-bottom {
+  text-align: center;
+  margin-top: 40px;
+  font-size: 13px;
+  color: #aaaaaa;
+  border-top: 1px solid rgba(255,255,255,0.1);
+  padding-top: 20px;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 1024px) {
+  .footer-container {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+  .footer-links,
+  .footer-contact {
+    margin-top: 20px;
+  }
+}
+
+.footer-bottom {
+  text-align: center;
+  margin-top: 40px;
+  font-size: 13px;
+  color: #aaaaaa;
+  border-top: 1px solid rgba(255,255,255,0.1);
+  padding-top: 20px;
+}
+
+.footer-bottom .designer-link {
+  color: #C6A75E;  /* Gold accent */
+  text-decoration: none;
+  font-weight: 600;
+  transition: color 0.3s, transform 0.3s;
+}
+
+.footer-bottom .designer-link:hover {
+  color: #F5F1E8;
+  transform: translateY(-2px);
+}
+</style>
+</head>
+
+<body>
+
+<header class="navbar">
+    <div class="logo">VELMORA</div>
+
+    <div class="nav-links" id="nav-links">
+        <a href="#">Home</a>
+        <a href="#featured-properties">Properties</a>
+        <a href="#luxury-features">About</a>
+        <a href="#cta-hero">Contact</a>
+    </div>
+
+    <a href="#" class="nav-btn">Schedule Visit</a>
+
+    <div class="hamburger" id="hamburger">
+        <span></span>
+        <span></span>
+        <span></span>
+    </div>
+</header>
+
+<section class="hero">
+  <div class="hero-content">
+    <h1 class="scroll-animate">Luxury Living, Perfected</h1>
+    <p class="scroll-animate">Exclusive waterfront villas, high-rise penthouses, and private estates designed for modern luxury.</p>
+
+    <div class="hero-buttons scroll-animate">
+      <a href="#" class="btn-primary">Explore Properties</a>
+      <a href="#" class="btn-outline">Book a Private Tour</a>
+    </div>
+
+    <div class="search-box scroll-animate">
+      <!-- Example search form -->
+      <select>
+        <option>Location</option>
+        <option>Waterfront</option>
+        <option>Penthouse</option>
+      </select>
+      <select>
+        <option>Property Type</option>
+        <option>Villa</option>
+        <option>Penthouse</option>
+      </select>
+      <button>Search</button>
+    </div>
+  </div>
+</section>
+
+<section class="featured-properties">
+  <h2>Explore Our Properties</h2>
+  <div class="properties-grid">
+    <!-- Property 1 -->
+    <div class="property-card">
+      <img src="https://images.unsplash.com/photo-1599423300746-b62533397364?q=80&w=800" alt="Property 1">
+      <div class="property-info">
+        <h3>Waterfront Villa</h3>
+        <p>$2,500,000 • 5 Beds • 4 Baths</p>
+        <a href="#" class="btn-primary">View Details</a>
+      </div>
+    </div>
+
+    <!-- Property 2 -->
+    <div class="property-card">
+      <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?q=80&w=800" alt="Property 2">
+      <div class="property-info">
+        <h3>Penthouse Suite</h3>
+        <p>$3,200,000 • 4 Beds • 3 Baths</p>
+        <a href="#" class="btn-primary">View Details</a>
+      </div>
+    </div>
+
+    <!-- Property 3 -->
+    <div class="property-card">
+      <img src="private.jpg" alt="Property 3">
+      <div class="property-info">
+        <h3>Private Estate</h3>
+        <p>$4,500,000 • 6 Beds • 5 Baths</p>
+        <a href="#" class="btn-primary">View Details</a>
+      </div>
+    </div>
+
+    <!-- Property 4 -->
+    <div class="property-card">
+      <img src="modern.jpg" alt="Property 4">
+      <div class="property-info">
+        <h3>Modern Villa</h3>
+        <p>$2,800,000 • 4 Beds • 3 Baths</p>
+        <a href="#" class="btn-primary">View Details</a>
+      </div>
+    </div>
+
+    <!-- Property 5 -->
+    <div class="property-card">
+      <img src="seaside.jpg" alt="Property 5">
+      <div class="property-info">
+        <h3>Luxury Penthouse</h3>
+        <p>$3,500,000 • 4 Beds • 3 Baths</p>
+        <a href="#" class="btn-primary">View Details</a>
+      </div>
+    </div>
+
+    <!-- Property 6 -->
+    <div class="property-card">
+      <img src="house.jpg" alt="Property 6">
+      <div class="property-info">
+        <h3>Seaside Estate</h3>
+        <p>$4,200,000 • 5 Beds • 4 Baths</p>
+        <a href="#" class="btn-primary">View Details</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<section class="luxury-features">
+  <h2>Why Choose Velmora Estates</h2>
+  <div class="features-grid">
+    <div class="feature-card">
+      <!-- Waterfront Icon -->
+      <svg width="60" height="60" viewBox="0 0 64 64" fill="#C6A75E" xmlns="http://www.w3.org/2000/svg">
+        <path d="M2 32c8-8 16-8 24 0s16-8 24 0v30H2V32z"/>
+      </svg>
+      <h3>Waterfront Living</h3>
+      <p>Exclusive properties with breathtaking waterfront views and private access.</p>
+    </div>
+
+    <div class="feature-card">
+      <!-- High-Rise Icon -->
+      <svg width="60" height="60" viewBox="0 0 64 64" fill="#C6A75E" xmlns="http://www.w3.org/2000/svg">
+        <rect x="12" y="12" width="10" height="40"/>
+        <rect x="26" y="8" width="10" height="44"/>
+        <rect x="40" y="16" width="10" height="36"/>
+      </svg>
+      <h3>High-Rise Penthouses</h3>
+      <p>Modern penthouses with panoramic cityscapes, designed for comfort and elegance.</p>
+    </div>
+
+    <div class="feature-card">
+      <!-- Security Icon -->
+      <svg width="60" height="60" viewBox="0 0 64 64" fill="#C6A75E" xmlns="http://www.w3.org/2000/svg">
+        <path d="M32 2L2 16v18c0 16 30 28 30 28s30-12 30-28V16L32 2z"/>
+        <path d="M32 34a8 8 0 1 1 0-16 8 8 0 0 1 0 16z"/>
+      </svg>
+      <h3>24/7 Security</h3>
+      <p>Round-the-clock professional security ensuring your privacy and peace of mind.</p>
+    </div>
+
+    <div class="feature-card">
+      <!-- Amenities Icon -->
+      <svg width="60" height="60" viewBox="0 0 64 64" fill="#C6A75E" xmlns="http://www.w3.org/2000/svg">
+        <path d="M16 32h32v4H16v-4zm0-12h32v4H16v-4zm0 24h32v4H16v-4z"/>
+      </svg>
+      <h3>Luxury Amenities</h3>
+      <p>Private pools, gyms, and spa facilities to elevate your lifestyle experience.</p>
+    </div>
+  </div>
+</section>
+
+
+<section class="testimonials">
+  <h2>What Our Clients Say</h2>
+  <div class="testimonials-grid">
+    <div class="testimonial-card testimonial-animate">
+      <p>"Velmora Estates made our dream home a reality. The attention to detail and luxury finishes are unmatched!"</p>
+      <h3>— John Doe</h3>
+      <span>CEO, Horizon Corp</span>
+    </div>
+
+    <div class="testimonial-card testimonial-animate">
+      <p>"From start to finish, their team delivered a seamless, premium experience. Highly recommend Velmora!"</p>
+      <h3>— Jane Smith</h3>
+      <span>Investor</span>
+    </div>
+
+    <div class="testimonial-card testimonial-animate">
+      <p>"Exclusive, modern, and luxurious. Velmora Estates truly understands high-end living."</p>
+      <h3>— Michael Lee</h3>
+      <span>Entrepreneur</span>
+    </div>
+
+    <div class="testimonial-card testimonial-animate">
+      <p>"Professional service and stunning properties. This is real estate at a whole new level."</p>
+      <h3>— Sarah Brown</h3>
+      <span>Architect</span>
+    </div>
+  </div>
+</section>
+
+
+<section class="cta-hero">
+  <div class="cta-overlay">
+    <div class="cta-content">
+      <h2>Book Your Private Tour Today</h2>
+      <p>Step inside your dream home with Velmora Estates. Luxury living awaits you.</p>
+      <div class="cta-buttons">
+        <a href="#" class="btn-primary">Book a Private Tour</a>
+        <a href="#" class="btn-outline">Explore Properties</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+
+<footer class="footer">
+  <div class="footer-container">
+    <div class="footer-brand">
+      <div class="logo">VELMORA</div>
+      <p>Luxury Real Estate, Redefined.</p>
+    </div>
+
+    <div class="footer-links">
+      <h4>Quick Links</h4>
+      <a href="#">Home</a>
+      <a href="#">Properties</a>
+      <a href="#">About</a>
+      <a href="#">Contact</a>
+    </div>
+
+    <div class="footer-contact">
+      <h4>Contact</h4>
+      <p>Email: info@velmora.com</p>
+      <p>Phone: +234 800 123 4567</p>
+      <div class="social-icons">
+        <a href="#"><i class="fab fa-facebook-f"></i></a>
+        <a href="#"><i class="fab fa-instagram"></i></a>
+        <a href="#"><i class="fab fa-twitter"></i></a>
+      </div>
+    </div>
+  </div>
+<div class="footer-bottom">
+  &copy; 2026 Velmora Estates. All rights reserved. | Designed by 
+  <a href="https://vorathel.vercel.app/" target="_blank" class="designer-link">Vorathel</a>
+</div>
+</footer>
+
+<script>
+const hamburger = document.getElementById('hamburger');
+const navLinks = document.getElementById('nav-links');
+
+hamburger.addEventListener('click', () => {
+    navLinks.classList.toggle('active');
+});
+</script>
+<script>
+// Select all elements with scroll-animate classes
+const scrollElements = document.querySelectorAll('.scroll-animate, .scroll-animate-scale');
+
+// Check if element is in viewport
+const elementInView = (el, fraction = 1.25) => {
+    const elementTop = el.getBoundingClientRect().top;
+    return (
+        elementTop <= (window.innerHeight || document.documentElement.clientHeight) / fraction
+    );
+};
+
+// Add the 'active' class to trigger CSS animation
+const displayScrollElement = (element) => {
+    element.classList.add('active');
+};
+
+// Remove 'active' if you want reverse animation (optional)
+const hideScrollElement = (element) => {
+    element.classList.remove('active');
+};
+
+// Handle scroll: check each element
+const handleScrollAnimation = () => {
+    scrollElements.forEach((el) => {
+        if (elementInView(el, 1.25)) {
+            displayScrollElement(el);
+        } else {
+            hideScrollElement(el); // remove if you want elements to disappear on scroll up, otherwise comment this line
+        }
+    });
+};
+
+// Trigger on page load and scroll
+window.addEventListener('scroll', handleScrollAnimation);
+window.addEventListener('load', handleScrollAnimation);
+
+/* ===== OPTIONAL: HAMBURGER MENU TOGGLE ===== */
+const hamburger = document.querySelector('.hamburger');
+const navLinks = document.querySelector('.nav-links');
+
+hamburger.addEventListener('click', () => {
+    navLinks.classList.toggle('active');
+    hamburger.classList.toggle('open'); // optional for hamburger animation
+});
+
+
+
+
+
+
+// Select testimonial elements only
+const testimonialElements = document.querySelectorAll('.testimonial-animate');
+
+const testimonialInView = (el, fraction = 1.25) => {
+  const elementTop = el.getBoundingClientRect().top;
+  return (
+    elementTop <= (window.innerHeight || document.documentElement.clientHeight) / fraction
+  );
+};
+
+const showTestimonial = (el) => {
+  el.classList.add('active');
+};
+
+const handleTestimonialScroll = () => {
+  testimonialElements.forEach((el) => {
+    if (testimonialInView(el, 1.25)) {
+      showTestimonial(el);
+    } else {
+      // optional: keep it visible once triggered
+      showTestimonial(el);
+    }
+  });
+};
+
+// Trigger immediately on load
+window.addEventListener('load', handleTestimonialScroll);
+window.addEventListener('scroll', handleTestimonialScroll);
+</script>
+
+</body>
+</html>
